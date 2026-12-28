@@ -15,7 +15,7 @@ export default function Contact() {
           </p>
           <p>Flat No. 616, GF Akshardham Apartment</p>
           <p>Sector 19, Dwarka, Delhi</p>
-          <p>📞 8448844840</p>
+          <p>📞 7838092978</p>
           <p>
             Share your budget, preferred location, and property type. We'll
             provide tailored property options and help you complete your purchase.
