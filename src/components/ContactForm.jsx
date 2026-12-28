@@ -20,7 +20,7 @@ export default function ContactForm() {
               <HiPhone className='h-6 w-6 text-orange-500' />
               <div>
                 <p className='text-sm font-semibold'>Call us</p>
-                <a href='tel:+918448844840' className='text-sm text-slate-500 transition hover:text-orange-500'>+91 84488 44840</a>
+                <a href='tel:+917838092978' className='text-sm text-slate-500 transition hover:text-orange-500'>+91 78380 92978</a>
               </div>
             </div>
             <div className='flex items-center gap-4 text-slate-700'>
