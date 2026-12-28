@@ -36,7 +36,7 @@ export default function PropertyDetails() {
           <div className="detail-actions">
             <a
               className="button button-primary"
-              href="https://wa.me/918448844840"
+              href="https://wa.me/917838092978"
               target="_blank"
               rel="noreferrer"
             >
