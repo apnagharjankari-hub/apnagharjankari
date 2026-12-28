@@ -20,7 +20,7 @@ export default function Footer() {
                 </div>
                 <div className='flex items-start gap-3'>
                   <HiPhone className='mt-1 h-5 w-5 text-orange-500' />
-                  <a href='tel:+918448844840' className='transition hover:text-white'>+91 84488 44840</a>
+                  <a href='tel:+917838092978' className='transition hover:text-white'>+91 78380 92978</a>
                 </div>
                 <div className='flex items-start gap-3'>
                   <HiEnvelope className='mt-1 h-5 w-5 text-orange-500' />
