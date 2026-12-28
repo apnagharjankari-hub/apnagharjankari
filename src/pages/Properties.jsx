@@ -14,15 +14,19 @@ function amountToRupees(number, unit = '') {
   return value
 }
 
-function parseBudgetRange(value) {
-  const matches = [...value.matchAll(/(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?|lac|l|k)?/gi)]
-  if (matches.length === 0) return null
+function extractAmounts(value) {
+  const matches = value.match(/\d+(?:\.\d+)?\s*(?:crores?|cr|lakhs?|lacs?|lac|l|k)?/gi) || []
 
-  const amounts = matches
-    .map((match) => amountToRupees(match[1], match[2] || ''))
+  return matches
+    .map((match) => {
+      const parts = match.trim().match(/^(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?|lac|l|k)?$/i)
+      return parts ? amountToRupees(parts[1], parts[2] || '') : null
+    })
     .filter((amount) => amount !== null)
+}
 
-  if (amounts.length === 0) return null
+function parseBudgetRange(value) {
+  const amounts = extractAmounts(value)
 
   if (amounts.length >= 2) {
     return {
@@ -31,12 +35,17 @@ function parseBudgetRange(value) {
     }
   }
 
-  return { minimum: 0, maximum: amounts[0] }
+  if (amounts.length === 1) {
+    return { minimum: 0, maximum: amounts[0] }
+  }
+
+  return null
 }
 
 function getPropertyPrice(property) {
-  const match = property.price.match(/(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?|lac|l|k)?/i)
-  return match ? amountToRupees(match[1], match[2] || '') : null
+  if (typeof property.price !== 'string') return null
+  const amounts = extractAmounts(property.price)
+  return amounts.length ? amounts[0] : null
 }
 
 export default function Properties() {
@@ -45,37 +54,49 @@ export default function Properties() {
   const type = searchParams.get('type') || ''
   const budget = searchParams.get('budget') || ''
 
-  const budgetRange = useMemo(() => (budget.trim() ? parseBudgetRange(budget) : null), [budget])
+  const budgetRange = useMemo(
+    () => (budget.trim() ? parseBudgetRange(budget) : null),
+    [budget],
+  )
   const invalidBudget = Boolean(budget.trim()) && !budgetRange
+  const hasFilters = Boolean(location || type || budget)
 
   const filteredProperties = useMemo(() => {
-    if (invalidBudget) return []
+    if (invalidBudget || !Array.isArray(properties)) return []
 
     return properties.filter((property) => {
-      const searchableText = `${property.title} ${property.location}`.toLowerCase()
-      const matchesLocation = !location || searchableText.includes(location.toLowerCase())
+      if (!property || typeof property !== 'object') return false
+
+      const title = typeof property.title === 'string' ? property.title : ''
+      const area = typeof property.location === 'string' ? property.location : ''
+      const category = typeof property.category === 'string' ? property.category : ''
+      const searchableText = `${title} ${area}`.toLowerCase()
+
+      const matchesLocation =
+        !location || searchableText.includes(location.trim().toLowerCase())
+
       const matchesType =
         !type ||
-        property.category.toLowerCase() === type.toLowerCase() ||
-        property.title.toLowerCase().includes(type.toLowerCase())
+        category.toLowerCase() === type.trim().toLowerCase() ||
+        title.toLowerCase().includes(type.trim().toLowerCase())
 
       const price = getPropertyPrice(property)
       const matchesBudget =
         !budgetRange ||
-        (price !== null && price >= budgetRange.minimum && price <= budgetRange.maximum)
+        (price !== null &&
+          price >= budgetRange.minimum &&
+          price <= budgetRange.maximum)
 
       return matchesLocation && matchesType && matchesBudget
     })
   }, [location, type, budgetRange, invalidBudget])
-
-  const hasFilters = Boolean(location || type || budget)
 
   function clearFilters() {
     setSearchParams({})
   }
 
   return (
-    <section className='section property-page'>
+    <section className='section property-page min-h-[55vh]'>
       <div className='section-head'>
         <p className='eyebrow'>{hasFilters ? 'Your search results' : 'Property listings'}</p>
         <h2>{hasFilters ? 'Homes matching your search' : 'Available homes for sale'}</h2>
@@ -89,7 +110,7 @@ export default function Properties() {
 
       {hasFilters && (
         <div className='mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4'>
-          <p className='text-sm text-slate-600'>Search filters are applied to the available listings.</p>
+          <p className='text-sm text-slate-600'>Your search filters are active.</p>
           <button
             type='button'
             onClick={clearFilters}
@@ -102,7 +123,7 @@ export default function Properties() {
 
       {invalidBudget && (
         <p role='alert' className='mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800'>
-          Please enter a budget such as 50L, 1Cr, or 50L - 1.5Cr.
+          We could not read that budget. Try 50L, 1Cr, or 50L - 1.5Cr.
         </p>
       )}
 
@@ -116,7 +137,9 @@ export default function Properties() {
         <div className='rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center'>
           <h3 className='text-xl font-semibold text-slate-900'>No matching properties found</h3>
           <p className='mt-2 text-sm text-slate-600'>
-            Try another location, property type or budget to see more listings.
+            {invalidBudget
+              ? 'Check the budget format and search again.'
+              : 'Try another location, property type or budget to see more listings.'}
           </p>
           {hasFilters && (
             <button
