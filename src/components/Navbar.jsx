@@ -42,7 +42,7 @@ export default function Navbar() {
         </nav>
 
         <div className='hidden items-center gap-4 lg:flex'>
-          <a href='tel:+918448844840' className='rounded-full border border-slate-200 bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800'>
+          <a href='tel:+917838092978' className='rounded-full border border-slate-200 bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800'>
             Call Now
           </a>
         </div>
@@ -70,8 +70,8 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ))}
-            <a href='tel:+918448844840' className='rounded-full bg-slate-950 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm'>
-              Call +91 84488 44840
+            <a href='tel:+917838092978' className='rounded-full bg-slate-950 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm'>
+              Call +91 78380 92978
             </a>
           </div>
         </div>
