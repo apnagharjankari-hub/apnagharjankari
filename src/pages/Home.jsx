@@ -1,4 +1,5 @@
 import Hero from '../components/Hero.jsx'
+import StatsSection from '../components/StatsSection.jsx'
 import FeaturedProperties from '../components/FeaturedProperties.jsx'
 import Categories from '../components/Categories.jsx'
 import BuySellRent from '../components/BuySellRent.jsx'
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <StatsSection />
       <div className='space-y-24'>
         <FeaturedProperties />
         <Categories />
