@@ -672,7 +672,14 @@ a {
 
 .property-page .property-grid,
 .property-grid.full-grid {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.property-card > img {
+  width: 100%;
+  height: 220px;
+  aspect-ratio: auto;
+  object-fit: cover;
 }
 
 .property-details .detail-grid {
